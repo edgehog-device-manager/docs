@@ -1775,7 +1775,7 @@ The endpoint is parametric and `network_options_id` can be replaced with any val
 The value of the property can be unset.
 
 
-## io.edgehog.devicemanager.apps.AvailableNetworks v0.1
+## io.edgehog.devicemanager.apps.AvailableNetworks v0.2
 
 
 
@@ -1789,16 +1789,107 @@ Thanks to this type of interface, the device can set a persistent, stateful, syn
 
 The interface has the following mappings:
 
-- `/%{network_id}/created` with `boolean` type. Network was created
+- `/%{network_id}/created` with `boolean` type. Indicates whether the Docker network has been successfully created.
+- `/%{network_id}/status` with `string` type. Network status
+- `/%{network_id}/status/ipam/subnets` with `stringarray` type. List of subnets defined in the network's IPAM configuration, as reported by Docker.
+- `/%{network_id}/status/ipam/subnets/ipsInUse` with `longintegerarray` type. Number of IP addresses currently in use or reserved within each subnet.
+- `/%{network_id}/status/ipam/subnets/dynamicIpsAvailable` with `longintegerarray` type. Number of IP addresses available for dynamic allocation within each subnet's IP range.
+- `/%{network_id}/ipam/config/subnets` with `stringarray` type. List of subnets configured in the Docker network's IPAM settings.
+- `/%{network_id}/ipam/config/ipRanges` with `stringarray` type. List of IP ranges configured for dynamic address allocation.
+- `/%{network_id}/ipam/config/gateways` with `stringarray` type. List of gateway addresses configured for each subnet.
 
 
 ### `/%{network_id}/created`
 
-Network was created
+Indicates whether the Docker network has been successfully created.
 
 
 
 This endpoint accepts values of type `boolean`: either true or false, adhering to JSON boolean type.
+
+The endpoint is parametric and `network_id` can be replaced with any valid string to send data on specialized paths.
+
+The value of the property can be unset.
+
+### `/%{network_id}/status`
+
+Network status
+
+Status of the network with ID `network_id` on the device. Possible values: [Receive, Missing, Present, Error]
+
+This endpoint accepts values of type `string`: an UTF-8 string, at most 65536 bytes long.
+
+The endpoint is parametric and `network_id` can be replaced with any valid string to send data on specialized paths.
+
+The value of the property can be unset.
+
+### `/%{network_id}/status/ipam/subnets`
+
+List of subnets defined in the network's IPAM configuration, as reported by Docker.
+
+
+
+This endpoint accepts values of type `stringarray`: a list of values, represented as a JSON Array. Arrays can have up to 1024 items and each item must respect the limits of its scalar type.
+
+The endpoint is parametric and `network_id` can be replaced with any valid string to send data on specialized paths.
+
+The value of the property can be unset.
+
+### `/%{network_id}/status/ipam/subnets/ipsInUse`
+
+Number of IP addresses currently in use or reserved within each subnet.
+
+Each value corresponds to the subnet at the same index in status/ipam/subnets. The values are derived from Docker's network inspection data.
+
+This endpoint accepts values of type `longintegerarray`: a list of values, represented as a JSON Array. Arrays can have up to 1024 items and each item must respect the limits of its scalar type.
+
+The endpoint is parametric and `network_id` can be replaced with any valid string to send data on specialized paths.
+
+The value of the property can be unset.
+
+### `/%{network_id}/status/ipam/subnets/dynamicIpsAvailable`
+
+Number of IP addresses available for dynamic allocation within each subnet's IP range.
+
+Each value corresponds to the subnet at the same index in status/ipam/subnets. The values are derived from Docker's network inspection data.
+
+This endpoint accepts values of type `longintegerarray`: a list of values, represented as a JSON Array. Arrays can have up to 1024 items and each item must respect the limits of its scalar type.
+
+The endpoint is parametric and `network_id` can be replaced with any valid string to send data on specialized paths.
+
+The value of the property can be unset.
+
+### `/%{network_id}/ipam/config/subnets`
+
+List of subnets configured in the Docker network's IPAM settings.
+
+Contains the subnet definitions from the network's IPAM configuration as reported by Docker.
+
+This endpoint accepts values of type `stringarray`: a list of values, represented as a JSON Array. Arrays can have up to 1024 items and each item must respect the limits of its scalar type.
+
+The endpoint is parametric and `network_id` can be replaced with any valid string to send data on specialized paths.
+
+The value of the property can be unset.
+
+### `/%{network_id}/ipam/config/ipRanges`
+
+List of IP ranges configured for dynamic address allocation.
+
+Each value corresponds to the subnet at the same index in ipam/config/subnets. These ranges are obtained from Docker's IPAM configuration.
+
+This endpoint accepts values of type `stringarray`: a list of values, represented as a JSON Array. Arrays can have up to 1024 items and each item must respect the limits of its scalar type.
+
+The endpoint is parametric and `network_id` can be replaced with any valid string to send data on specialized paths.
+
+The value of the property can be unset.
+
+### `/%{network_id}/ipam/config/gateways`
+
+List of gateway addresses configured for each subnet.
+
+Each value corresponds to the subnet at the same index in ipam/config/subnets. These gateway addresses are obtained from Docker's IPAM configuration.
+
+This endpoint accepts values of type `stringarray`: a list of values, represented as a JSON Array. Arrays can have up to 1024 items and each item must respect the limits of its scalar type.
 
 The endpoint is parametric and `network_id` can be replaced with any valid string to send data on specialized paths.
 
